@@ -1,0 +1,217 @@
+# Portfoy Yonetimi - Finansal Veri Kaynaklari
+# Kategori bazinda organize edilmis URL'ler ve metadata
+
+tefas:
+  description: "Turkiye Elektronik Fon Dagitim Platformu ve fon yoneticileri"
+
+  tefas_analiz:
+    url: "https://www.tefas.gov.tr/FonAnaliz.aspx?FonKod={kod}"
+    description: "Belirli bir fonun detayli analiz sayfasi"
+    notes:
+      render_method: js_render
+      recommended_tool: tefas_script
+      reliability: high
+
+  tefas_karsilastirma:
+    url: "https://www.tefas.gov.tr/FonKarsilastirma.aspx"
+    description: "Fonlar arasi karsilastirma araci"
+    notes:
+      render_method: js_render
+      recommended_tool: tefas_script
+      reliability: high
+
+  tefas_getiri:
+    url: "https://www.tefas.gov.tr/FonGetirisi.aspx"
+    description: "Fon getiri sorgulama sayfasi"
+    notes:
+      render_method: js_render
+      recommended_tool: tefas_script
+      reliability: high
+
+  aktif_portfoy:
+    url: "https://www.aktifportfoy.com.tr/fonlarimiz/yatirim-fonlarimiz/{kod}"
+    description: "Aktif Portfoy yatirim fonlari detay sayfasi"
+    notes:
+      render_method: js_render
+      recommended_tool: Chrome MCP
+      reliability: medium
+
+  is_portfoy:
+    url: "https://www.isportfoy.com.tr/getiri-ve-fiyatlar"
+    description: "Is Portfoy fon getiri ve fiyat tablosu"
+    notes:
+      render_method: js_render
+      recommended_tool: Chrome MCP
+      reliability: high
+
+  pusula_portfoy:
+    url: "https://www.pusulaportfoy.com.tr/{fon-tam-ad}"
+    description: "Pusula Portfoy fon detay sayfasi"
+    notes:
+      render_method: js_render
+      recommended_tool: Chrome MCP
+      reliability: medium
+
+  tera_portfoy:
+    url: "https://www.teraportfoy.com/fonlarimiz/"
+    description: "Tera Portfoy fonlar listesi"
+    notes:
+      render_method: js_render
+      recommended_tool: Chrome MCP
+      reliability: medium
+
+  garanti_portfoy:
+    url: "https://www.garantibbvaportfoy.com.tr/fonlar"
+    description: "Garanti BBVA Portfoy fonlar sayfasi"
+    notes:
+      render_method: js_render
+      recommended_tool: Chrome MCP
+      reliability: high
+
+  fintables_fon:
+    url: "https://fintables.com/fonlar/{kod}"
+    description: "Fintables fon detay ve grafik sayfasi"
+    notes:
+      render_method: js_render
+      recommended_tool: Chrome MCP
+      reliability: high
+
+  fundfy:
+    url: "https://app.fundfy.net/details/{kod}"
+    description: "Fundfy fon analiz ve karsilastirma araci"
+    notes:
+      render_method: js_render
+      recommended_tool: Chrome MCP
+      reliability: medium
+
+  kap_fon:
+    url: "https://kap.org.tr/tr/fon-bilgileri/genel/{kod}-{isim}"
+    description: "KAP fon genel bilgi sayfasi"
+    notes:
+      render_method: static
+      recommended_tool: WebFetch
+      reliability: high
+
+kap:
+  description: "Kamuyu Aydinlatma Platformu - sirket ve fon duyurulari"
+
+  kap_bildirim:
+    url: "https://www.kap.org.tr/tr/Bildirim-Sorgulama"
+    description: "KAP bildirim sorgulama sayfasi"
+    notes:
+      render_method: js_render
+      recommended_tool: Chrome MCP
+      reliability: high
+
+  kap_sirket:
+    url: "https://www.kap.org.tr/tr/sirket-bilgileri/ozet/{ticker}"
+    description: "KAP sirket ozet bilgi sayfasi"
+    notes:
+      render_method: static
+      recommended_tool: WebFetch
+      reliability: high
+
+bist:
+  description: "Borsa Istanbul hisse senedi verileri"
+
+  investing:
+    url: "https://www.investing.com/equities/{sirket-slug}"
+    description: "Investing.com hisse detay sayfasi"
+    notes:
+      render_method: js_render
+      recommended_tool: Chrome MCP
+      reliability: medium
+
+  tradingview:
+    url: "https://tr.tradingview.com/symbols/BIST-{ticker}/"
+    description: "TradingView teknik analiz ve grafik sayfasi"
+    notes:
+      render_method: js_render
+      recommended_tool: Chrome MCP
+      reliability: high
+
+  mynet_finans:
+    url: "https://finans.mynet.com/borsa/hisseler/{ticker}-{isim}/"
+    description: "Mynet Finans hisse detay sayfasi"
+    notes:
+      render_method: static
+      recommended_tool: WebFetch
+      reliability: medium
+
+  isyatirim:
+    url: "https://www.isyatirim.com.tr/en-us/analysis/stocks/Pages/company-card.aspx?hisse={ticker}"
+    description: "Is Yatirim sirket karti - temel analiz verileri"
+    notes:
+      render_method: js_render
+      recommended_tool: Chrome MCP
+      reliability: high
+
+  fintables_sirket:
+    url: "https://fintables.com/sirketler/{ticker}"
+    description: "Fintables sirket detay ve finansal tablolar"
+    notes:
+      render_method: js_render
+      recommended_tool: Chrome MCP
+      reliability: high
+
+tcmb_evds:
+  description: "TCMB Elektronik Veri Dagitim Sistemi"
+
+  evds_api:
+    url: "https://evds2.tcmb.gov.tr/"
+    description: "EVDS ana portal - veri sorgulama arayuzu"
+    notes:
+      render_method: js_render
+      recommended_tool: evds_script
+      reliability: high
+
+  evds_signup:
+    url: "https://evds2.tcmb.gov.tr/index.php?/evds/login"
+    description: "EVDS API key almak icin kayit/giris sayfasi"
+    notes:
+      render_method: js_render
+      recommended_tool: Chrome MCP
+      reliability: high
+
+evds_series:
+  description: "TCMB EVDS seri kodlari - API sorgularinda kullanilir"
+
+  TP.PY.P01:
+    name: "TCMB politika faizi"
+    category: faiz
+
+  TP.DK.USD.A.YTL:
+    name: "USD/TRY satis kuru"
+    category: doviz
+
+  TP.DK.EUR.A.YTL:
+    name: "EUR/TRY satis kuru"
+    category: doviz
+
+  TP.AB.A1:
+    name: "TUFE genel"
+    category: enflasyon
+
+  TP.AB.B1:
+    name: "Cekirdek enflasyon (C endeksi)"
+    category: enflasyon
+
+  TP.AB.C1:
+    name: "UFE"
+    category: enflasyon
+
+  TP.MK.NETREZ.AL.USD:
+    name: "Net rezerv USD"
+    category: rezerv
+
+  TP.PR.ARZ16:
+    name: "Para arzi M2"
+    category: para_arzi
+
+  TP.KKM.X1:
+    name: "KKM bakiyesi"
+    category: mevduat
+
+  TP.MEVD.M1:
+    name: "Toplam mevduat"
+    category: mevduat
